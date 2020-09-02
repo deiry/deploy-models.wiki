@@ -155,13 +155,16 @@ import numpy as np
 
 Vamos a cargar .csv de prueba y se enviará como parámetro tipo json, de esta forma enviaremos los datos por una petición POST indicando la URL que está disponible.
 
-````
+```
 data = {"data": X_test.tolist()}
 r = requests.post('http://localhost/predict', json = data)
 r.json()
+
 ```
 
-Por último, convertimos la respuesta con `r.json()`y debe mostrase como la siguiente forma:
+Por último, convertimos la respuesta con `r.json()`.
+
+Hemos terminado, este es un tutorial básico para desplegar modelos.
 
 
 
