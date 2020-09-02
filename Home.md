@@ -42,3 +42,45 @@ En este proyecto vamos a crear dos carpetas de la siguiente forma:
 * `Dockerfile` - Instancia de docker
 
 
+# Construir el modelo
+
+Se puede usar cualquier notebook que está disponible en el repositorio del curso [link](https://github.com/jdariasl/ML_IntroductoryCourse/tree/master/Labs), en este caso vamos a usar un ejemplo sencillo para mejor ilustración, se va a entrenar un K vecinos más cercano con el dataset iris, esto se hará en el archivo `model_building.ipynb`
+
+Estas son las librerías que usaremos:
+
+`from sklearn import datasets`
+
+`from sklearn.neighbors import KNeighborsClassifier`
+
+`import matplotlib.pyplot as plt`
+
+`import numpy as np`
+
+
+Ahora separamos el conjunto de entrenamiento y test, esto es con el fin de probar la API con esta última partición. El 70% es para entrenamiento y el resto para test.
+
+`(X, y) = datasets.load_iris(return_X_y=True)`
+
+`N = np.size(X,0)`
+
+`split = int(N*0.7)`
+
+`X_train, y_train = X[0: split], y[0: split]`
+
+`X_test, y_test = X[split:N], y[split:N]`
+
+A continuación, vamos a entrenar el modelo con 3 vecinos:
+
+`neigh = KNeighborsClassifier(n_neighbors=3)`
+`neigh.fit(X_train, y_train)`
+
+Y una vez entrenado usaremos la librería joblib para guardar el modelo:
+
+`from joblib import dump, load`
+`dump(neigh, 'model_neigh.joblib')`
+
+Ahora bien, ya tenemos entrenado y guardado el modelo ya podemos construir el endpoint.
+
+# Contruyendo la API
+
+Vamos a crear la API, dentro de la carpeta `/api` usaremos el archivo `main.py``
